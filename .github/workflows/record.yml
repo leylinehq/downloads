@@ -1,11 +1,11 @@
 name: Record downloads
 
-# Once a day: total the release downloads of Leyline, add the day to
+# Every three hours: total the release downloads of Leyline, update today's row in
 # data/downloads.csv and redraw chart.svg. GitHub keeps no download history of
 # its own, so this file is the history.
 on:
   schedule:
-    - cron: "41 23 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,11 +29,14 @@ jobs:
         run: |
           node scripts/record.mjs
           node scripts/chart.mjs
-      - name: Commit when anything changed
+      # Only when a count moved or a new day began, so quiet runs don't fill
+      # the history; that still leaves a commit a day, which keeps GitHub from
+      # pausing the schedule.
+      - name: Commit when the counts changed
         run: |
-          if git diff --quiet; then echo "No change."; exit 0; fi
+          if git diff --quiet -- data/downloads.csv; then echo "No change."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/downloads.csv chart.svg
+          git add data/downloads.csv data/releases.json data/badge.json chart.svg
           git commit -q -m "Downloads for $(date -u +%Y-%m-%d)"
           git push -q

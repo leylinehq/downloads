@@ -1,0 +1,25 @@
+{
+  "updated": "2026-12-19T11:17:24Z",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "published": "2026-12-14T12:33:22Z",
+      "downloads": 2
+    },
+    {
+      "tag": "v0.2.0",
+      "published": "2026-12-15T18:14:56Z",
+      "downloads": 2
+    },
+    {
+      "tag": "v0.2.1",
+      "published": "2026-12-17T13:44:45Z",
+      "downloads": 1
+    },
+    {
+      "tag": "v0.3.0",
+      "published": "2026-12-17T23:13:34Z",
+      "downloads": 1
+    }
+  ]
+}
